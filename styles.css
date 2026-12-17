@@ -1,0 +1,1103 @@
+/* =====================================================================
+   PORTAFOLIO PROFESIONAL DOCENTE - HOJA DE ESTILOS
+   ---------------------------------------------------------------------
+   ÍNDICE
+   1. Variables (colores, tipografías, medidas)  <- EDITAR AQUÍ para cambiar el aspecto
+   2. Reinicio y base
+   3. Utilidades y tipografía general
+   4. Botones
+   5. Encabezado y navegación
+   6. Sección de inicio (presentación)
+   7. Secciones generales
+   8. Formación académica
+   9. Experiencia laboral (tarjetas)
+   10. Contacto
+   11. Pie de página y botón de subir
+   12. Animaciones de aparición
+   13. Responsive: tablets
+   14. Responsive: celulares
+   15. Accesibilidad: reducir movimiento
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES
+   Cambiá estos valores para modificar colores y tipografías de todo el sitio.
+   --------------------------------------------------------------------- */
+:root {
+  /* Colores */
+  --color-fondo: #f8f6f1;            /* fondo general (blanco cálido) */
+  --color-fondo-alterno: #efece4;    /* fondo de secciones alternadas */
+  --color-superficie: #ffffff;       /* fondo de tarjetas */
+  --color-texto: #26303f;            /* texto principal */
+  --color-texto-suave: #5d6675;      /* texto secundario */
+  --color-principal: #1f2d4a;        /* azul noche (color institucional) */
+  --color-principal-oscuro: #15203a; /* azul para efecto hover */
+  --color-acento: #9a7b4f;           /* bronce discreto */
+  --color-borde: #ddd8cc;            /* líneas y bordes suaves */
+
+  /* Tipografías */
+  --fuente-titulos: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Medidas */
+  --ancho-maximo: 1120px;
+  --altura-encabezado: 72px;
+  --radio-borde: 16px;
+  --sombra-suave: 0 2px 10px rgba(31, 45, 74, 0.06);
+  --sombra-elevada: 0 14px 32px rgba(31, 45, 74, 0.12);
+  --transicion: 0.3s ease;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. REINICIO Y BASE
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;                         /* desplazamiento suave entre secciones */
+  scroll-padding-top: var(--altura-encabezado);    /* evita que el encabezado tape los títulos */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Un elemento con el atributo "hidden" siempre se oculta */
+[hidden] {
+  display: none !important;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. UTILIDADES Y TIPOGRAFÍA GENERAL
+   --------------------------------------------------------------------- */
+/* Contenedor centrado con ancho máximo */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contenedor--angosto {
+  max-width: 760px;
+}
+
+/* Pequeño rótulo sobre los títulos */
+.etiqueta {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  color: var(--color-principal);
+  line-height: 1.2;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. BOTONES
+   --------------------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: background-color var(--transicion), color var(--transicion),
+              transform var(--transicion), box-shadow var(--transicion);
+}
+
+/* Botón principal (relleno) */
+.boton--principal {
+  background-color: var(--color-principal);
+  color: #ffffff;
+}
+.boton--principal:hover,
+.boton--principal:focus-visible {
+  background-color: var(--color-principal-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(31, 45, 74, 0.25);
+}
+
+/* Botón secundario (solo borde) */
+.boton--secundario {
+  border-color: var(--color-principal);
+  color: var(--color-principal);
+}
+.boton--secundario:hover,
+.boton--secundario:focus-visible {
+  background-color: var(--color-principal);
+  color: #ffffff;
+}
+
+/* Indicador visible al navegar con teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. ENCABEZADO Y NAVEGACIÓN
+   --------------------------------------------------------------------- */
+.encabezado-sitio {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--altura-encabezado);
+  background-color: var(--color-principal);   /* barra azul (cambiá el color en las variables del inicio) */
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+/* Clase que agrega script.js al bajar la página */
+.encabezado-sitio--con-sombra {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(21, 32, 58, 0.25);
+}
+
+.encabezado-sitio__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.marca-personal {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.menu-principal__lista {
+  display: flex;
+  gap: 32px;
+}
+
+.menu-principal__enlace {
+  position: relative;
+  padding: 6px 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #c9cfdc;
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+/* Línea inferior que aparece al pasar el cursor o en la sección activa */
+.menu-principal__enlace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicion);
+}
+
+.menu-principal__enlace:hover,
+.menu-principal__enlace--activo {
+  color: #ffffff;
+}
+.menu-principal__enlace:hover::after,
+.menu-principal__enlace--activo::after {
+  transform: scaleX(1);
+}
+
+/* Botón de menú (oculto en computadoras) */
+.boton-menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.boton-menu__linea {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #ffffff;
+  transition: transform var(--transicion), opacity var(--transicion);
+}
+/* Animación de las líneas al abrir el menú (se convierte en una X) */
+.boton-menu[aria-expanded="true"] .boton-menu__linea:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.boton-menu[aria-expanded="true"] .boton-menu__linea:nth-child(2) { opacity: 0; }
+.boton-menu[aria-expanded="true"] .boton-menu__linea:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ---------------------------------------------------------------------
+   6. SECCIÓN DE INICIO (PRESENTACIÓN)
+   --------------------------------------------------------------------- */
+.seccion--inicio {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--altura-encabezado) + 40px) 0 64px;
+}
+
+/* Distribución: foto a la izquierda, texto a la derecha */
+.presentacion {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.presentacion__foto {
+  position: relative;
+  margin: 0;
+}
+
+/* Marco decorativo sutil detrás de la foto */
+.presentacion__foto::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -18px;
+  right: 18px;
+  bottom: -18px;
+  border: 1.5px solid var(--color-acento);
+  border-radius: 24px;
+  opacity: 0.55;
+}
+
+.presentacion__foto img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: var(--sombra-elevada);
+}
+
+.presentacion__nombre {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.presentacion__cargo {
+  margin: 14px 0 0;
+  font-size: 1.1rem;
+  color: var(--color-acento);
+  font-weight: 500;
+}
+
+.presentacion__descripcion {
+  margin: 24px 0 0;
+  max-width: 54ch;
+  font-size: 1.05rem;
+  color: var(--color-texto-suave);
+}
+
+.presentacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. SECCIONES GENERALES
+   --------------------------------------------------------------------- */
+.seccion {
+  padding: 96px 0;
+}
+
+.seccion--alternada {
+  background-color: var(--color-fondo-alterno);
+}
+
+.seccion__encabezado {
+  margin-bottom: 56px;
+}
+.seccion__encabezado--centrado {
+  text-align: center;
+}
+
+.seccion__titulo {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+}
+
+.seccion__introduccion {
+  margin: 14px 0 0;
+  max-width: 60ch;
+  color: var(--color-texto-suave);
+}
+.seccion__encabezado--centrado .seccion__introduccion {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. FORMACIÓN ACADÉMICA
+   --------------------------------------------------------------------- */
+.formacion {
+  display: grid;
+  /* Las tarjetas se acomodan solas: 3 por fila en computadora, 2 en tablet, 1 en celular.
+     Si agregás más tarjetas, siguen acomodándose sin tocar nada. */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  align-items: start;      /* cada tarjeta mide lo que ocupa su contenido (sin espacio vacío) */
+}
+
+.bloque-info {
+  padding: 36px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+.bloque-info__titulo {
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Línea de tiempo vertical */
+.linea-tiempo {
+  position: relative;
+  padding-left: 24px;
+  border-left: 1.5px solid var(--color-borde);
+}
+
+.linea-tiempo__item {
+  position: relative;
+  padding-bottom: 26px;
+}
+.linea-tiempo__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Punto sobre la línea */
+.linea-tiempo__item::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  background-color: var(--color-acento);
+  border: 2px solid var(--color-superficie);
+  border-radius: 50%;
+}
+
+.linea-tiempo__periodo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-acento);
+}
+
+.linea-tiempo__titulo {
+  margin-top: 4px;
+  font-family: var(--fuente-texto);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.linea-tiempo__detalle {
+  margin: 4px 0 0;
+  font-size: 0.93rem;
+  color: var(--color-texto-suave);
+}
+
+/* Habilidades técnicas (tarjeta oscura con texto y carrusel de logos) */
+.habilidades {
+  margin-top: 32px;
+  padding: 40px;
+  background-color: var(--color-principal);
+  border-radius: var(--radio-borde);
+  color: #e8ebf2;
+}
+.habilidades .bloque-info__titulo {
+  color: #ffffff;
+}
+.habilidades__texto {
+  margin: 0 0 12px;
+  max-width: 75ch;
+}
+.habilidades__subtitulo {
+  margin: 28px 0 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d3b98c;
+}
+
+/* Lista de habilidades en dos columnas: el navegador la parte en la mitad
+   automáticamente, sin importar cuántos ítems agregues o quites. */
+.habilidades__lista {
+  columns: 2;                /* cantidad de columnas */
+  column-gap: 48px;          /* espacio entre columnas */
+  max-width: none;
+  margin: 0 0 12px;
+  padding-left: 1.2rem;
+  list-style: disc;          /* viñetas */
+}
+.habilidades__lista li {
+  padding: 3px 0;
+  break-inside: avoid;       /* evita que un ítem largo se corte entre columnas */
+}
+.habilidades__lista li::marker {
+  color: #d3b98c;
+}
+
+/* Carrusel de logos de programas */
+.logos-carrusel {
+  position: relative;
+  padding: 0 24px;           /* espacio para las flechas */
+}
+.logos-carrusel__pista {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.logos-carrusel__pista::-webkit-scrollbar {
+  display: none;
+}
+.logos-carrusel__item {
+  flex: 0 0 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px 14px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  color: var(--color-texto);
+  text-align: center;
+  scroll-snap-align: start;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+.logos-carrusel__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+.logos-carrusel__item img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+.logos-carrusel__nombre {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.logos-carrusel__boton {
+  position: absolute;
+  top: calc(50% - 20px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 4px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-principal);
+  background-color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform var(--transicion);
+}
+.logos-carrusel__boton:hover {
+  transform: scale(1.08);
+}
+.logos-carrusel__boton--anterior { left: -4px; }
+.logos-carrusel__boton--siguiente { right: -4px; }
+
+
+/* ---------------------------------------------------------------------
+   9. EXPERIENCIA LABORAL (TARJETAS)
+   --------------------------------------------------------------------- */
+/* Cuadrícula automática: agregar tarjetas no requiere tocar el CSS */
+.cuadricula-colegios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.tarjeta-colegio {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+  /* Efecto sutil al pasar el cursor */
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+.tarjeta-colegio:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-elevada);
+  border-color: var(--color-acento);
+}
+
+/* Espacio del logotipo */
+.tarjeta-colegio__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  width: 96px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--color-fondo);
+}
+.tarjeta-colegio__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tarjeta-colegio__nombre {
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.tarjeta-colegio__periodo {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-acento);
+}
+
+.tarjeta-colegio__subtitulo {
+  margin: 24px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-borde);
+  font-family: var(--fuente-texto);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta-colegio__lista li {
+  position: relative;
+  padding: 3px 0 3px 18px;
+  font-size: 0.95rem;
+}
+/* Viñeta personalizada */
+.tarjeta-colegio__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-acento);
+  border-radius: 50%;
+}
+
+.volver {
+  margin-top: 56px;
+  text-align: center;
+}
+
+
+/* ---------------------------------------------------------------------
+   10. CONTACTO
+   --------------------------------------------------------------------- */
+.contacto-lista {
+  display: grid;
+  gap: 16px;
+}
+
+.contacto-lista__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+}
+
+.contacto-lista__etiqueta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.contacto-lista__valor {
+  font-weight: 500;
+  color: var(--color-principal);
+  text-decoration: none;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transicion);
+}
+.contacto-lista__valor:hover {
+  border-bottom-color: var(--color-acento);
+}
+
+
+/* ---------------------------------------------------------------------
+   11. PIE DE PÁGINA Y BOTÓN DE SUBIR
+   --------------------------------------------------------------------- */
+.pie-sitio {
+  padding: 28px 0;
+  background-color: var(--color-principal);
+  color: #c9cfdc;
+  font-size: 0.88rem;
+}
+.pie-sitio__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pie-sitio p {
+  margin: 0;
+}
+.pie-sitio__enlace {
+  text-decoration: none;
+}
+.pie-sitio__enlace:hover {
+  color: #ffffff;
+}
+
+/* Botón flotante (oculto hasta que script.js lo muestra) */
+.boton-subir {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background-color: var(--color-principal);
+  color: #ffffff;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 1.2rem;
+  box-shadow: var(--sombra-elevada);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion);
+}
+.boton-subir--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+/* ---------------------------------------------------------------------
+   12. ANIMACIONES DE APARICIÓN
+   script.js agrega la clase "visible" cuando el elemento entra en pantalla.
+   Solo se ocultan si JavaScript está activo (clase "con-js" en <html>).
+   --------------------------------------------------------------------- */
+.con-js .aparecer {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.con-js .aparecer.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   13. RESPONSIVE: TABLETS (hasta 900px)
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .seccion {
+    padding: 72px 0;
+  }
+
+  .presentacion {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+  .presentacion__foto {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .presentacion__descripcion {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .presentacion__acciones {
+    justify-content: center;
+  }
+
+  /* Menú desplegable */
+  .boton-menu {
+    display: flex;
+  }
+  .menu-principal {
+    position: absolute;
+    top: var(--altura-encabezado);
+    left: 0;
+    right: 0;
+    background-color: var(--color-principal);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 16px rgba(21, 32, 58, 0.25);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 0.35s ease, visibility 0.35s;
+  }
+  .menu-principal--abierto {
+    max-height: 320px;
+    visibility: visible;
+  }
+  .menu-principal__lista {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+  }
+  .menu-principal__enlace {
+    display: block;
+    padding: 14px 0;
+  }
+  .menu-principal__enlace::after {
+    display: none;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   14. RESPONSIVE: CELULARES (hasta 560px)
+   --------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .contenedor {
+    padding: 0 18px;
+  }
+  .seccion {
+    padding: 56px 0;
+  }
+  .seccion__encabezado {
+    margin-bottom: 36px;
+  }
+  .bloque-info,
+  .habilidades,
+  .tarjeta-colegio {
+    padding: 26px 22px;
+  }
+  .cuadricula-colegios {
+    grid-template-columns: 1fr;
+  }
+  .habilidades__lista {
+    columns: 1;
+  }
+  .logos-carrusel__item {
+    flex-basis: 120px;
+  }
+  .logos-carrusel__item img {
+    width: 60px;
+    height: 60px;
+  }
+  .contacto-lista__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .contacto-lista__valor {
+    text-align: left;
+  }
+  .boton {
+    width: 100%;
+    text-align: center;
+  }
+  .pie-sitio__interior {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   15. ACCESIBILIDAD: REDUCIR MOVIMIENTO
+   Si la persona tiene desactivadas las animaciones en su dispositivo, se respetan.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   16. PÁGINA INTERNA (experiencia-laboral.html)
+   Primera sección de una página que no tiene portada: deja lugar al
+   encabezado fijo.
+   --------------------------------------------------------------------- */
+.seccion--pagina {
+  padding-top: calc(var(--altura-encabezado) + 56px);
+  padding-bottom: 72px;
+}
+
+
+/* ---------------------------------------------------------------------
+   17. CARRUSEL DE IMÁGENES
+   Usa el desplazamiento nativo del navegador (scroll-snap): funciona con
+   el dedo en celulares y con el mouse en computadoras. script.js agrega
+   flechas, puntos y avance automático.
+   --------------------------------------------------------------------- */
+.carrusel {
+  position: relative;
+}
+
+/* Pista: fila horizontal de imágenes */
+.carrusel__pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;               /* oculta la barra en Firefox */
+  border-radius: 24px;
+  box-shadow: var(--sombra-elevada);
+}
+.carrusel__pista::-webkit-scrollbar {
+  display: none;                       /* oculta la barra en Chrome/Safari */
+}
+
+/* PROPORCIÓN DEL CARRUSEL: cambiá este valor y todas las diapositivas
+   (imágenes y videos) tendrán el mismo tamaño. Ejemplos: 16 / 9, 3 / 2, 4 / 3 */
+.carrusel {
+  --proporcion-carrusel: 16 / 9;
+}
+
+/* Cada diapositiva ocupa todo el ancho de la pista y tiene SIEMPRE la misma
+   proporción. Así un video, una imagen o un iframe nunca deforman el encuadre. */
+.carrusel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  aspect-ratio: var(--proporcion-carrusel);
+  scroll-snap-align: start;
+  background-color: var(--color-principal-oscuro);
+}
+
+/* Imagen, video o video de YouTube: llenan la diapositiva */
+.carrusel__slide img,
+.carrusel__slide video,
+.carrusel__slide iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Imágenes: llenan el cuadro (recortan lo que sobra). Para ver la imagen
+   completa, con franjas a los costados, cambiá "cover" por "contain". */
+.carrusel__slide img {
+  object-fit: cover;
+}
+/* Videos: se ven siempre completos, sin recortes */
+.carrusel__slide video {
+  object-fit: contain;
+}
+
+/* Leyenda sobre la parte inferior de la imagen */
+.carrusel__leyenda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 56px 32px 26px;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(21, 32, 58, 0.82), rgba(21, 32, 58, 0));
+}
+.carrusel__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.carrusel__enlace {
+  flex-shrink: 0;
+  padding: 8px 20px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+.carrusel__enlace:hover,
+.carrusel__enlace:focus-visible {
+  background-color: #ffffff;
+  color: var(--color-principal);
+}
+
+/* En las diapositivas con video, la leyenda va ARRIBA para no tapar los
+   controles de reproducción. El texto no bloquea los clics sobre el video. */
+.carrusel__slide:has(video) .carrusel__leyenda {
+  top: 0;
+  bottom: auto;
+  align-items: flex-start;
+  padding: 22px 32px 56px;
+  background: linear-gradient(to bottom, rgba(21, 32, 58, 0.82), rgba(21, 32, 58, 0));
+  pointer-events: none;
+}
+.carrusel__slide:has(video) .carrusel__enlace {
+  pointer-events: auto;
+}
+
+/* Flechas laterales */
+.carrusel__boton {
+  position: absolute;
+  top: calc(50% - 22px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--color-principal);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--sombra-suave);
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+.carrusel__boton:hover {
+  background-color: #ffffff;
+  transform: scale(1.06);
+}
+.carrusel__boton--anterior { left: 16px; }
+.carrusel__boton--siguiente { right: 16px; }
+
+/* Puntos indicadores */
+.carrusel__puntos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 18px;
+}
+.carrusel__punto {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+.carrusel__punto::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background-color: var(--color-borde);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: background-color var(--transicion), width var(--transicion);
+}
+.carrusel__punto--activo::after {
+  width: 24px;
+  background-color: var(--color-acento);
+  border-radius: 999px;
+}
+
+/* Carrusel en tablets y celulares */
+@media (max-width: 900px) {
+  .carrusel { --proporcion-carrusel: 16 / 9; }
+  .carrusel__nombre { font-size: 1.4rem; }
+  .carrusel__leyenda { padding: 48px 22px 20px; }
+}
+@media (max-width: 560px) {
+  .seccion--pagina { padding-top: calc(var(--altura-encabezado) + 36px); }
+  .carrusel { --proporcion-carrusel: 4 / 3; }
+  .carrusel__nombre { font-size: 1.15rem; }
+  .carrusel__leyenda { flex-direction: column; align-items: flex-start; gap: 10px; padding: 44px 18px 18px; }
+  .carrusel__enlace { width: auto; }
+  .carrusel__boton { width: 38px; height: 38px; top: calc(50% - 19px); }
+  .carrusel__boton--anterior { left: 8px; }
+  .carrusel__boton--siguiente { right: 8px; }
+}
