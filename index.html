@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PORTAFOLIO PROFESIONAL DOCENTE
+  ---------------------------------------------------------------------
+  CÓMO EDITAR ESTE ARCHIVO:
+  - Buscá los comentarios que dicen "EDITAR:" y reemplazá el texto.
+  - Todo el texto marcado como [PROVISIONAL] es un ejemplo: cambialo
+    por tu información real.
+  - Para cambiar la foto: reemplazá el archivo img/foto-perfil.svg
+    por tu foto (por ejemplo img/foto-perfil.jpg) y ajustá el nombre
+    en la etiqueta <img> de la sección "IMAGEN DE PERFIL".
+  - La experiencia en colegios (tarjetas y carrusel) se edita en el
+    archivo experiencia-laboral.html.
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <!-- CONFIGURACIÓN BÁSICA DE LA PÁGINA -->
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte a celulares y tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDITAR: título que aparece en la pestaña del navegador -->
+  <title>Portafolio Docente </title>
+  <!-- EDITAR: descripción breve que ven los buscadores -->
+  <meta name="description" content="Presentación personal y portafolio profesional docente.">
+
+  <!-- TIPOGRAFÍAS (Google Fonts). Si no hay Internet, se usan tipografías del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- HOJA DE ESTILOS PRINCIPAL -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-pagina="inicio">
+
+  <!-- =============================================================
+       ENCABEZADO Y NAVEGACIÓN
+       Barra fija en la parte superior con los enlaces del sitio.
+       ============================================================= -->
+  <header class="encabezado-sitio" id="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__interior">
+
+      <!-- NOMBRE CORTO / MARCA PERSONAL (enlaza al inicio) -->
+      <!-- EDITAR: tus iniciales o tu nombre -->
+
+
+      <!-- BOTÓN DEL MENÚ PARA CELULARES (se muestra solo en pantallas chicas) -->
+      <button class="boton-menu" id="boton-menu" type="button"
+              aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span class="boton-menu__linea"></span>
+        <span class="boton-menu__linea"></span>
+        <span class="boton-menu__linea"></span>
+      </button>
+
+      <!-- MENÚ DE NAVEGACIÓN PRINCIPAL -->
+      <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+        <ul class="menu-principal__lista">
+          <li><a href="#inicio" class="menu-principal__enlace">Inicio</a></li>
+          <li><a href="#formacion-academica" class="menu-principal__enlace">Formación académica</a></li>
+          <li><a href="experiencia-laboral.html" class="menu-principal__enlace">Experiencia laboral</a></li>
+          <li><a href="#contacto" class="menu-principal__enlace">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =============================================================
+         SECCIÓN PRINCIPAL: PRESENTACIÓN PERSONAL
+         ============================================================= -->
+    <section class="seccion seccion--inicio" id="inicio">
+      <div class="contenedor presentacion">
+
+        <!-- IMAGEN DE PERFIL
+             EDITAR: reemplazá img/foto-perfil.svg por tu fotografía.
+             Recomendado: formato vertical (ej. 800 x 1000 px), JPG o PNG. -->
+        <figure class="presentacion__foto">
+          <img src="img/foto-perfil.svg" alt="Fotografía de perfil profesional (provisional)">
+        </figure>
+
+        <!-- TEXTO DE PRESENTACIÓN -->
+        <div class="presentacion__texto">
+          <p class="etiqueta">Portafolio docente</p>
+
+          <!-- NOMBRE Y APELLIDO -->
+          <!-- EDITAR: tu nombre y apellido -->
+          <h1 class="presentacion__nombre">Demian Machuca</h1>
+
+          <!-- TÍTULO PROFESIONAL / ÁREA DE ENSEÑANZA -->
+          <!-- EDITAR: tu título o área, por ejemplo "Docente de Informática" -->
+          <p class="presentacion__cargo">Técnico en Informática Profesional y Personal</p>
+
+          <!-- BREVE PRESENTACIÓN PROFESIONAL -->
+          <!-- EDITAR: escribí 3 o 4 líneas sobre vos y tu forma de enseñar -->
+          <p class="presentacion__descripcion">
+Docente técnico en Informática, con formación en curso en la Tecnicatura Universitaria en Redes y Operaciones
+ en Informática (UNAHUR). Conocimientos aplicados en Hardware, Redes, Sistemas Operativos, Aplicaciones,
+  Seguridad Informática y Electrónica. Enfocado en llevar la teoría a la práctica mediante trabajo en laboratorio y proyectos reales, con ética y responsabilidad profesional.
+          </p>
+
+          <!-- BOTÓN PARA ACCEDER A LA EXPERIENCIA LABORAL -->
+          <div class="presentacion__acciones">
+            <a href="experiencia-laboral.html" class="boton boton--principal">Experiencia Laboral</a>
+            <a href="#contacto" class="boton boton--secundario">Contacto</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         SECCIÓN: FORMACIÓN ACADÉMICA, CAPACITACIONES Y PERFIL
+         ============================================================= -->
+    <section class="seccion" id="formacion-academica">
+      <div class="contenedor">
+
+        <!-- ENCABEZADO DE LA SECCIÓN -->
+        <header class="seccion__encabezado">
+          <p class="etiqueta">Trayectoria</p>
+          <h2 class="seccion__titulo">Formación académica</h2>
+        </header>
+
+        <div class="formacion">
+
+          <!-- INFORMACIÓN SOBRE FORMACIÓN ACADÉMICA
+               EDITAR: para agregar un título, copiá un bloque <li class="linea-tiempo__item">
+               completo y pegalo debajo del último. Para quitar uno, borrá el bloque. -->
+          <article class="bloque-info">
+            <h3 class="bloque-info__titulo">Formación en educación</h3>
+            <ul class="linea-tiempo">
+
+              <!-- ITEM DE FORMACIÓN ACADÉMICA (copiar y pegar para agregar más) -->
+              <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2024 - Actualmente </span>
+                <h4 class="linea-tiempo__titulo">Tecnicatura Universitaria en Redes y Operaciones Infornática</h4>
+                <p class="linea-tiempo__detalle">Universidad Nacional de Hurnligham </p>
+              </li>
+
+              <!-- ITEM DE FORMACIÓN ACADÉMICA -->
+              <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2020 - 2022</span>
+                <h4 class="linea-tiempo__titulo">Tramo de Formación Pedagogica Nivel Medio</h4>
+                <p class="linea-tiempo__detalle">Fundación Universitaria Popular de Escobar</p>
+              </li>
+
+                            <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2013 - 2019 </span>
+                <h4 class="linea-tiempo__titulo">Tecnico en Informática Profesional y Personal</h4>
+                <p class="linea-tiempo__detalle">E.E.S.T.N°6 Chacabuco Morón</p>
+              </li>
+
+            </ul>
+          </article>
+
+          <!-- INFORMACIÓN SOBRE FORMACIÓN TÉCNICA Y CAPACITACIONES
+               EDITAR: igual que arriba, copiá y pegá bloques para agregar capacitaciones. -->
+          <article class="bloque-info">
+            <h3 class="bloque-info__titulo">Formación técnica y capacitaciones</h3>
+            <ul class="linea-tiempo">
+
+              <!-- ITEM DE CAPACITACIÓN (copiar y pegar para agregar más) -->
+
+
+              <!-- ITEM DE CAPACITACIÓN -->
+              <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2026</span>
+                <h4 class="linea-tiempo__titulo">Google AI Essentials y Google Prompting Essentials (Fundamentos de IA y de Prompts)</h4>
+                <p class="linea-tiempo__detalle">Coursera</p>
+              </li>
+
+                            <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2026</span>
+                <h4 class="linea-tiempo__titulo">Especialización en Instalaciones Eléctricas Domiciliarias</h4>
+                <p class="linea-tiempo__detalle">Escuela Newton - Laferrere</p>
+              </li>
+                            <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2025</span>
+                <h4 class="linea-tiempo__titulo">Fundamentos de Ciberseguridad </h4>
+                <p class="linea-tiempo__detalle">Cisco Netacad Academy</p>
+              </li>
+
+                                          <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2024 - 2025</span>
+                <h4 class="linea-tiempo__titulo">Técnico en Redes Informáticas 1 </h4>
+                <p class="linea-tiempo__detalle">Instituto CETIA - CABA</p>
+              </li>
+
+                                          <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2024</span>
+                <h4 class="linea-tiempo__titulo">Computer Networking</h4>
+                <p class="linea-tiempo__detalle">UNAHUR - Hurnligham</p>
+              </li>
+
+            </ul>
+          </article>
+
+                    <article class="bloque-info">
+            <h3 class="bloque-info__titulo">Capacitación docente</h3>
+            <ul class="linea-tiempo">
+
+              <!-- ITEM DE CAPACITACIÓN DOCENTE (copiar y pegar para agregar más) -->
+
+               <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2026</span>
+                <h4 class="linea-tiempo__titulo">El enfoque STEM y Robótica en la ETP</h4>
+                <p class="linea-tiempo__detalle">CENET</p>
+              </li>
+
+              <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2025 - 2026</span>
+                <h4 class="linea-tiempo__titulo">DIPLOMADO SUPERIOR EN EVALUACIÓN EDUCATIVA</h4>
+                <p class="linea-tiempo__detalle">Universidad Fasta</p>
+              </li>
+
+              <!-- ITEM DE CAPACITACIÓN DOCENTE -->
+              <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2024 - 2024</span>
+                <h4 class="linea-tiempo__titulo">DIPLOMADO SUPERIOR EN ALFABETIZACIÓN DIGITAL</h4>
+                <p class="linea-tiempo__detalle">Universidad Fasta</p>
+              </li>
+
+                            <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2024 - 2024</span>
+                <h4 class="linea-tiempo__titulo">Actualización Académica en Selección y Evaluación de Software Educativo y ABP</h4>
+                <p class="linea-tiempo__detalle">Universidad Fasta</p>
+              </li>
+
+                            <li class="linea-tiempo__item">
+                <span class="linea-tiempo__periodo">2024 - 2024</span>
+                <h4 class="linea-tiempo__titulo">Actualización Académica en Aprendizaje Basado en Problemas</h4>
+                <p class="linea-tiempo__detalle">Universidad Fasta</p>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <!-- PERFIL COMO DOCENTE
+             EDITAR: describí tu perfil, tu enfoque pedagógico y las materias que podés dictar. -->
+        <!-- HABILIDADES TÉCNICAS
+             EDITAR: escribí tu texto y cargá los logos de los programas que usás. -->
+        <article class="habilidades" id="habilidades-tecnicas">
+          <h3 class="bloque-info__titulo">Habilidades técnicas</h3>
+
+          <!-- TEXTO DE HABILIDADES (podés agregar más párrafos copiando la línea <p>) -->
+          <p class="habilidades__texto">
+<ul class="habilidades__lista">
+  <li>Armado, mantenimiento y reparación de computadoras</li>
+  <li>Redes (configuración y simulación en Cisco Packet Tracer)</li>
+  <li>Sistemas operativos (Windows y Linux)</li>
+  <li>Paquete Office (Word, Excel, PowerPoint)</li>
+  <li>Herramientas Googles Work </li>
+  <li>Diseño 3D y robótica educativa (Tinkercad, Arduino)</li>
+  <li>Desarrollo web (HTML5 y CSS)</li>
+  <li>Inteligencia artificial generativa</li>
+  <li>Maquinas Virtuales </li>
+  <li>Wireshark, analisis de trafico de paquetes</li>
+</ul>
+          </p>
+
+          <p class="habilidades__subtitulo">Programas y herramientas</p>
+
+          <!-- CARRUSEL DE LOGOS DE PROGRAMAS
+               - data-autoplay="3500": avanza solo cada 3,5 segundos. Borrá ese atributo para desactivarlo.
+               - Para AGREGAR un programa: copiá un bloque <li class="logos-carrusel__item"> completo.
+               - Para QUITAR uno: borrá su bloque <li>. -->
+          <div class="logos-carrusel" data-autoplay="3500">
+            <button class="logos-carrusel__boton logos-carrusel__boton--anterior" type="button" aria-label="Programas anteriores">&#8249;</button>
+
+            <ul class="logos-carrusel__pista" tabindex="0" aria-label="Programas y herramientas">
+
+              <!-- LOGO DE PROGRAMA (copiar y pegar para agregar más)
+                   EDITAR: guardá el logo en img/ y cambiá el nombre del archivo y el texto -->
+              <li class="logos-carrusel__item">
+                <img src="img/Wireshark.png" alt="Logo provisional del programa 1">
+                <span class="logos-carrusel__nombre">Wireshark</span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/VM WARE.png" alt="Logo provisional del programa 2">
+                <span class="logos-carrusel__nombre">Vm Ware</span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/Arduino Ide.png" alt="Logo provisional del programa 3">
+                <span class="logos-carrusel__nombre">Arduino Ide</span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/tinkercad.png" alt="Logo provisional del programa 4">
+                <span class="logos-carrusel__nombre">Tinkercad</span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/Photoshop.png" alt="Logo provisional del programa 5">
+                <span class="logos-carrusel__nombre">Photoshop </span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/Cisco Packet Tracer.png" alt="Logo provisional del programa 6">
+                <span class="logos-carrusel__nombre">Cisco Packet Tracer</span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/office.png" alt="Logo provisional del programa 7">
+                <span class="logos-carrusel__nombre">Paquete Office </span>
+              </li>
+
+              <!-- LOGO DE PROGRAMA -->
+              <li class="logos-carrusel__item">
+                <img src="img/Linux.png" alt="Logo provisional del programa 8">
+                <span class="logos-carrusel__nombre">Linux</span>
+              </li>
+
+               <li class="logos-carrusel__item">
+                <img src="img/Visual Studio code.png" alt="Logo provisional del programa 8">
+                <span class="logos-carrusel__nombre">Visual Studio Code</span>
+              </li>
+
+               <li class="logos-carrusel__item">
+                <img src="img/Canva.png" alt="Logo provisional del programa 8">
+                <span class="logos-carrusel__nombre">Canva</span>
+
+              </li>
+                                          <li class="logos-carrusel__item">
+                <img src="img/App inventor.png" alt="Logo provisional del programa 8">
+                <span class="logos-carrusel__nombre">App Inventor</span>
+              </li>
+
+            </ul>
+
+            <button class="logos-carrusel__boton logos-carrusel__boton--siguiente" type="button" aria-label="Programas siguientes">&#8250;</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =============================================================
+         SECCIÓN: CONTACTO
+         ============================================================= -->
+    <section class="seccion seccion--alternada" id="contacto">
+      <div class="contenedor contenedor--angosto">
+
+        <!-- ENCABEZADO DE LA SECCIÓN -->
+        <header class="seccion__encabezado seccion__encabezado--centrado">
+          <p class="etiqueta">Contacto</p>
+          <h2 class="seccion__titulo">Hablemos</h2>
+          <p class="seccion__introduccion">
+            Estoy disponible para coordinar una entrevista o ampliar cualquier información.
+          </p>
+        </header>
+
+        <!-- DATOS DE CONTACTO
+             EDITAR: reemplazá el correo y el teléfono (en el texto Y en el atributo href).
+             Para teléfono: href="tel:+5400000000000". Para correo: href="mailto:tu@correo.com" -->
+        <ul class="contacto-lista">
+          <li class="contacto-lista__item">
+            <span class="contacto-lista__etiqueta">Correo electrónico</span>
+            <a href="mailto:correo@ejemplo.com" class="contacto-lista__valor">demianmachuca21@gmail.com</a>
+          </li>
+          <li class="contacto-lista__item">
+            <span class="contacto-lista__etiqueta">Teléfono</span>
+            <a href="tel:+5400000000000" class="contacto-lista__valor">1168627747</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- =============================================================
+       PIE DE PÁGINA
+       ============================================================= -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__interior">
+      <!-- EDITAR: tu nombre. El año se actualiza solo (lo hace script.js) -->
+      <a href="#inicio" class="pie-sitio__enlace">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE PARA VOLVER AL INICIO (aparece al bajar la página) -->
+  <a href="#inicio" class="boton-subir" id="boton-subir" aria-label="Volver al inicio">↑</a>
+
+  <!-- SCRIPT PRINCIPAL (interacciones de la página) -->
+  <script src="script.js"></script>
+</body>
+</html>
