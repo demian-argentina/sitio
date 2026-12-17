@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PÁGINA 2: EXPERIENCIA LABORAL
+  ---------------------------------------------------------------------
+  CÓMO EDITAR ESTE ARCHIVO:
+  - CARRUSEL: cada <figure class="carrusel__slide"> es una imagen.
+    Para agregar una, copiá una figura completa y pegala debajo de la última.
+    Los puntos y las flechas se ajustan solos.
+  - TARJETAS: cada <article class="tarjeta-colegio"> es un colegio.
+    Para agregar uno, copiá una tarjeta completa y pegala dentro de la
+    cuadrícula. Cambiale el id (colegio-4, colegio-5...) y hacé que el
+    enlace "Ver detalle" del carrusel apunte a ese mismo id.
+  - Todo lo marcado como [PROVISIONAL] es un ejemplo: reemplazalo.
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <!-- CONFIGURACIÓN BÁSICA DE LA PÁGINA -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDITAR: título de la pestaña del navegador -->
+  <title>Experiencia laboral </title>
+  <meta name="description" content="Instituciones educativas en las que desarrollé actividades docentes.">
+
+  <!-- TIPOGRAFÍAS (Google Fonts). Sin Internet se usan tipografías del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- HOJA DE ESTILOS PRINCIPAL (la misma que usa la página de inicio) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-pagina="experiencia">
+
+  <!-- =============================================================
+       ENCABEZADO Y NAVEGACIÓN
+       Los enlaces de Inicio, Formación y Contacto llevan a index.html.
+       ============================================================= -->
+  <header class="encabezado-sitio" id="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__interior">
+
+
+
+      <!-- BOTÓN DEL MENÚ PARA CELULARES -->
+      <button class="boton-menu" id="boton-menu" type="button"
+              aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span class="boton-menu__linea"></span>
+        <span class="boton-menu__linea"></span>
+        <span class="boton-menu__linea"></span>
+      </button>
+
+      <!-- MENÚ DE NAVEGACIÓN PRINCIPAL -->
+      <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+        <ul class="menu-principal__lista">
+          <li><a href="index.html#inicio" class="menu-principal__enlace">Inicio</a></li>
+          <li><a href="index.html#formacion-academica" class="menu-principal__enlace">Formación académica</a></li>
+          <!-- Página actual: queda resaltada -->
+          <li><a href="experiencia-laboral.html" class="menu-principal__enlace menu-principal__enlace--activo" aria-current="page">Experiencia laboral</a></li>
+          <li><a href="index.html#contacto" class="menu-principal__enlace">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =============================================================
+         ENCABEZADO DE LA PÁGINA Y CARRUSEL DE IMÁGENES
+         ============================================================= -->
+    <section class="seccion seccion--pagina" id="portafolio">
+      <div class="contenedor">
+
+        <!-- TÍTULO DE LA PÁGINA -->
+        <header class="seccion__encabezado">
+          <p class="etiqueta">Portafolio</p>
+          <h1 class="seccion__titulo">Experiencia laboral</h1>
+          <p class="seccion__introduccion">
+            Instituciones educativas en las que desarrollé actividades docentes.
+          </p>
+        </header>
+
+        <!-- CARRUSEL DE IMÁGENES
+             - data-autoplay="6000": pasa solo cada 6 segundos (6000 ms).
+               Para desactivar el avance automático, borrá ese atributo.
+             - Se puede navegar con flechas, puntos, deslizando con el dedo
+               o con las teclas ← → del teclado. -->
+        <section class="carrusel" aria-roledescription="carrusel"
+                 aria-label="Imágenes de las instituciones" data-autoplay="6000">
+
+          <!-- PISTA: contiene todas las imágenes una al lado de la otra -->
+          <div class="carrusel__pista" tabindex="0">
+
+            <!-- IMAGEN DEL CARRUSEL 1 (copiar y pegar para agregar más)
+                 EDITAR: reemplazá img/foto-colegio-1.svg por tu foto (1200 x 675 px) -->
+            <figure class="carrusel__slide">
+              <img src="img/juegos excel 1.jpg" alt="Imagen provisional del colegio 1">
+              <figcaption class="carrusel__leyenda">
+                <span class="carrusel__nombre">Colegio Monseñor Solari - Juegos Excel: Logo Quiz</span>
+                <!-- El enlace baja hasta la tarjeta con ese mismo id -->
+                <a href="#colegio-1" class="carrusel__enlace">Ver detalle</a>
+              </figcaption>
+            </figure>
+
+                        <figure class="carrusel__slide">
+              <img src="img/Sopa de Letras.jpg" alt="Imagen provisional del colegio 1">
+              <figcaption class="carrusel__leyenda">
+                <span class="carrusel__nombre">Colegio Monseñor Solari - Juegos Excel: Sopa de Letras</span>
+                <!-- El enlace baja hasta la tarjeta con ese mismo id -->
+                <a href="#colegio-1" class="carrusel__enlace">Ver detalle</a>
+              </figcaption>
+            </figure>
+
+                        <figure class="carrusel__slide">
+              <img src="img/Laberinto.jpg" alt="Imagen provisional del colegio 1">
+              <figcaption class="carrusel__leyenda">
+                <span class="carrusel__nombre">Colegio Monseñor Solari - Juegos Excel: Laberinto</span>
+                <!-- El enlace baja hasta la tarjeta con ese mismo id -->
+                <a href="#colegio-1" class="carrusel__enlace">Ver detalle</a>
+              </figcaption>
+            </figure>
+
+            <!-- VIDEO DEL CARRUSEL -->
+            <figure class="carrusel__slide">
+              <video controls preload="metadata" poster="videos/araña robot.mp4">
+                <source src="videos/araña robot.mp4" type="video/mp4">
+              </video>
+              <figcaption class="carrusel__leyenda">
+                <span class="carrusel__nombre">Colegio Monseñor Solari - Prototito Araña con Motor DC y Bateria </span>
+              </figcaption>
+            </figure>
+
+                        <figure class="carrusel__slide">
+              <video controls preload="metadata" poster="videos/Mario Bros.mp4">
+                <source src="videos/Mario Bros.mp4" type="video/mp4">
+              </video>
+              <figcaption class="carrusel__leyenda">
+                <span class="carrusel__nombre">Nuestra Señora del Pilar - Power Point Presentaciones en Movimiento </span>
+              </figcaption>
+            </figure>
+
+
+            <!-- IMAGEN DEL CARRUSEL 3 -->
+            <figure class="carrusel__slide">
+              <img src="img/Redes.jpg" alt="Imagen provisional del colegio 3">
+              <figcaption class="carrusel__leyenda">
+                <span class="carrusel__nombre">E.E.S.T.N°6 - Redes en Cisco Packet Tracer</span>
+                <a href="#colegio-3" class="carrusel__enlace">Ver detalle</a>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- FLECHAS DE NAVEGACIÓN (las activa script.js) -->
+          <button class="carrusel__boton carrusel__boton--anterior" type="button" aria-label="Imagen anterior">&#8249;</button>
+          <button class="carrusel__boton carrusel__boton--siguiente" type="button" aria-label="Imagen siguiente">&#8250;</button>
+
+          <!-- PUNTOS INDICADORES (los genera script.js según la cantidad de imágenes) -->
+          <div class="carrusel__puntos" role="group" aria-label="Elegir imagen"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         SECCIÓN: TARJETAS DE INSTITUCIONES EDUCATIVAS
+         ============================================================= -->
+    <section class="seccion seccion--alternada" id="experiencia-laboral">
+      <div class="contenedor">
+
+        <!-- ENCABEZADO DE LA SECCIÓN -->
+        <header class="seccion__encabezado">
+          <p class="etiqueta">Instituciones</p>
+          <h2 class="seccion__titulo">Colegios en los que trabajé</h2>
+        </header>
+
+        <!-- CUADRÍCULA DE TARJETAS
+             PARA AGREGAR UN COLEGIO NUEVO: copiá una tarjeta completa
+             (desde <article class="tarjeta-colegio"> hasta </article>),
+             pegala dentro de esta cuadrícula y cambiá su id. -->
+        <div class="cuadricula-colegios">
+
+          <!-- TARJETA DE EXPERIENCIA EN INSTITUCIÓN EDUCATIVA (1) -->
+          <article class="tarjeta-colegio" id="colegio-1">
+            <!-- LOGOTIPO DEL COLEGIO
+                 EDITAR: guardá el logo en img/ y cambiá el nombre del archivo en src -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Monseñor Solari.png" alt="Logotipo provisional del colegio 1">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Colegio Monseñor Solari - Morón</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo"> Marzo 2026 - Actualmente</p>
+            <!-- LISTADO DE MATERIAS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Laboratorio de Aplicaciones 4° Año</li>
+              <li>Tecnologias Electronicas</li>
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Procesador de Texto, Hoja de Calculo, Presentaciones, Canva. Nivel Avanzado</li>
+              <li>Fundamentos de electricidad: Ley de Ohm, potencia eléctrica, circuitos serie y paralelo, leyes de Kirchhoff.</li>
+              <li>Practicas con Arduino en Tinkercad</li>
+            </ul>
+          </article>
+
+          <!-- TARJETA DE EXPERIENCIA EN INSTITUCIÓN EDUCATIVA (2) -->
+          <article class="tarjeta-colegio" id="colegio-2">
+            <!-- LOGOTIPO DEL COLEGIO -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Nuestra Señora del Pilar.png" alt="Logotipo provisional del colegio 2">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Nuestra Señora del Pilar - Ituzaingo</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo"> Septiembre 2025 - Actualmente</p>
+            <!-- LISTADO DE MATERIAS -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Informática Ciclo Basico y Superior </li>
+              
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Diseño 3D con Tinkercad </li>
+              <li>Diseño de Imagenes con Canva y Photoshop</li>
+              <li>Ofimática a nivel Avanzado</li>
+              <li>Diseño y desarollo de sitios web</li>
+            </ul>
+          </article>
+
+          <!-- TARJETA DE EXPERIENCIA EN INSTITUCIÓN EDUCATIVA (3) -->
+          <article class="tarjeta-colegio" id="colegio-3">
+            <!-- LOGOTIPO DEL COLEGIO -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Instituto Adveniat.png" alt="Logotipo provisional del colegio 3">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Instituto Adveniat - Haedo</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo">Agosto 2023 - Actualmente</p>
+            <!-- LISTADO DE MATERIAS -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>NTICX</li>
+              <li>Informática Ciclo Basico 2023 - 2024 </li>
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Campañas de Ciberseguridad - Exposiciones Multimedial</li>
+              <li>Diseño y desarollo de Paginas Web</li>
+              <li>Armado de maquetas de PC, Redes, Internet de las cosas, etc</li>
+            </ul>
+          </article>
+
+          <article class="tarjeta-colegio" id="colegio-1">
+            <!-- LOGOTIPO DEL COLEGIO
+                 EDITAR: guardá el logo en img/ y cambiá el nombre del archivo en src -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Instituto San Miguel.png" alt="Logotipo provisional del colegio 1">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Instituto San Miguel - Ramos Mejia</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo">junio 2025 - Agosto 2026</p>
+            <!-- LISTADO DE MATERIAS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Informática Ciclo Basico</li>
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Ofimatica nivel Avanzado</li>
+              <li>Campañas contra Phishing, Vishing y Mishing</li>
+              <li>Ciudadania Digital </li>
+            </ul>
+          </article>
+
+          <article class="tarjeta-colegio" id="colegio-1">
+            <!-- LOGOTIPO DEL COLEGIO
+                 EDITAR: guardá el logo en img/ y cambiá el nombre del archivo en src -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Instituto Miguel Cané.png" alt="Logotipo provisional del colegio 1">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Instituto Miguel Cané - San Justo</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo">Marzo 2025 - Diciembre 2026</p>
+            <!-- LISTADO DE MATERIAS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>NTICX</li>
+              <li>Informática Ciclo Basico y Superior</li>
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Creaciónes de Aplicaciones con App Inventor</li>
+              <li>Diseño y desarollo de Paginas web</li>
+              <li>Ofimatica nivel Avanzado </li>
+              <li>Edición de Imagenes Photoshop nivel Avanzado</li>
+              <li>Edición de videos </li>
+              <li>Diseño 3D </li>
+            </ul>
+          </article>
+
+          <article class="tarjeta-colegio" id="colegio-1">
+            <!-- LOGOTIPO DEL COLEGIO
+                 EDITAR: guardá el logo en img/ y cambiá el nombre del archivo en src -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Escuela tecnica n°6.png" alt="Logotipo provisional del colegio 1">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Escuela Tecnica N°6 - Isidro Casanova</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo">Agosto 2025 - Marzo 2026</p>
+            <!-- LISTADO DE MATERIAS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Instalación, Mantenimiento y Reparación de Redes Informáticas 7° Año</li>
+             
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Armado de topologias a traves de Cisco Packter Tracer</li>
+              <li>Diseño, planificación y presupuestación de redes para casos reales</li>
+              <li>Armado de cableado UTP, RJ45, etc</li>
+              <li>Configuración de Routers</li>
+              
+            </ul>
+          </article>
+
+          <article class="tarjeta-colegio" id="colegio-1">
+            <!-- LOGOTIPO DEL COLEGIO
+                 EDITAR: guardá el logo en img/ y cambiá el nombre del archivo en src -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/ISFT 176.png" alt="Logotipo provisional del colegio 1">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Instituto Superior Formación Tecnica N° 176 - Morón</h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo">Abril 2026- Febrero 2027</p>
+            <!-- LISTADO DE MATERIAS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Materias</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Trabajo, Técnologia y Sociedad 3°Año - Carrera: Internet de las cosas y SIstemas Embebidos</li>
+              <li>Técnologia y Sistemas de Administración 3°Año - Carrera: Tecnicatura RRHH</li>
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Inteligencia artificial y sociedad: tecnocracia, vigilancia y su impacto en el mundo del trabajo.</li>
+              <li>Derechos, ciudadanía digital y brecha digital: análisis crítico de casos reales.</li>
+              <li>Producción de contenidos y trabajo colaborativo con herramientas de Google: Formularios, Sites y Documentos.</li>
+              <li>Hoja de calculo: Planillas, Presupuesto, Condicionales</li>
+            </ul>
+            </article>
+
+            <article class="tarjeta-colegio" id="colegio-1">
+            <!-- LOGOTIPO DEL COLEGIO
+                 EDITAR: guardá el logo en img/ y cambiá el nombre del archivo en src -->
+            <div class="tarjeta-colegio__logo">
+              <img src="img/Ides.png" alt="Logotipo provisional del colegio 1">
+            </div>
+            <!-- NOMBRE DE LA INSTITUCIÓN -->
+            <h3 class="tarjeta-colegio__nombre">Ides - Ramos Mejia </h3>
+            <!-- PERÍODO DE TRABAJO -->
+            <p class="tarjeta-colegio__periodo">Agosto 2025 - Diciembre 2025</p>
+            <!-- LISTADO DE MATERIAS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Cursos</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Operador de PC nivel Basico y Avanzado</li>
+
+            </ul>
+            <!-- CONTENIDOS DESARROLLADOS (agregar o quitar líneas <li>) -->
+            <h4 class="tarjeta-colegio__subtitulo">Contenidos desarrollados</h4>
+            <ul class="tarjeta-colegio__lista">
+              <li>Paquete Office: Word (formato de documentos, tablas e imágenes), Excel (fórmulas, funciones y gráficos) y PowerPoint (diseño de diapositivas, transiciones y animaciones).</li>
+              <li>Sistema operativo: manejo de archivos y carpetas, y configuración básica.</li>
+              <li>Internet y correo electrónico: navegación segura y uso del correo.</li>
+              <li>Tecnologías de oficina: trabajo con documentos digitales e impresión.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- BOTÓN PARA REGRESAR A LA PÁGINA PRINCIPAL -->
+        <div class="volver">
+          <a href="index.html" class="boton boton--secundario">← Volver a la página principal</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =============================================================
+       PIE DE PÁGINA
+       ============================================================= -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__interior">
+      <!-- EDITAR: tu nombre. El año se actualiza solo (lo hace script.js) -->
+
+      <a href="index.html#contacto" class="pie-sitio__enlace">Contacto</a>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA (aparece al bajar la página) -->
+  <a href="#portafolio" class="boton-subir" id="boton-subir" aria-label="Volver arriba">↑</a>
+
+  <!-- SCRIPT PRINCIPAL (interacciones de la página) -->
+  <script src="script.js"></script>
+</body>
+</html>
