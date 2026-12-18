@@ -198,7 +198,8 @@ button:focus-visible {
 .encabezado-sitio__interior {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;   /* el nombre y el menú quedan juntos, a la izquierda */
+  gap: 36px;                     /* espacio entre el nombre y el menú */
   height: 100%;
 }
 
@@ -208,11 +209,17 @@ button:focus-visible {
   font-weight: 700;
   color: #ffffff;
   text-decoration: none;
+  white-space: nowrap;
+}
+.marca-personal:hover {
+  color: #d3b98c;
 }
 
 .menu-principal__lista {
   display: flex;
   gap: 32px;
+  padding-left: 36px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);   /* línea fina entre el nombre y el menú */
 }
 
 .menu-principal__enlace {
@@ -802,6 +809,7 @@ button:focus-visible {
   /* Menú desplegable */
   .boton-menu {
     display: flex;
+    margin-left: auto;          /* el botón queda a la derecha */
   }
   .menu-principal {
     position: absolute;
@@ -824,6 +832,7 @@ button:focus-visible {
     flex-direction: column;
     gap: 0;
     padding: 8px 24px 16px;
+    border-left: none;
   }
   .menu-principal__enlace {
     display: block;
@@ -841,6 +850,9 @@ button:focus-visible {
 @media (max-width: 560px) {
   .contenedor {
     padding: 0 18px;
+  }
+  .marca-personal {
+    font-size: 1.3rem;
   }
   .seccion {
     padding: 56px 0;
