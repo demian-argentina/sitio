@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Imagen provisional del colegio 3">
+  <rect width="1200" height="675" fill="#e8e4da"/>
+  <path d="M0 520l240-170 190 120 250-210 280 190 240-110v335H0z" fill="#c4bfb1"/>
+  <circle cx="930" cy="170" r="48" fill="#d3cfc2"/>
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#6b6659" letter-spacing="4">IMAGEN PROVISIONAL 3</text>
+  <text x="600" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#7d776a">Reemplazar por una foto del colegio (1200 x 675 px)</text>
+</svg>

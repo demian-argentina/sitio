@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logotipo provisional">
+  <rect width="200" height="200" rx="24" fill="#eceae4"/>
+  <path d="M100 52l56 28-56 28-56-28z" fill="#b8b2a3"/>
+  <path d="M68 100v30c0 10 14 20 32 20s32-10 32-20v-30l-32 16z" fill="#b8b2a3"/>
+  <text x="100" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6b6659" letter-spacing="2">LOGO 3</text>
+</svg>
